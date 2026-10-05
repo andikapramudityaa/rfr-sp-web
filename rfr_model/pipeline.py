@@ -394,16 +394,17 @@ def plot_actual_vs_prediction_line(
     layout = {
         "title": {
             "text": f"{title} - {sugar_type.capitalize()}",
-            "y": 0.95,
+            "y": 0.98,
             "x": 0.5,
             "xanchor": "center",
             "yanchor": "top",
+            "font": {"size": 14, "color": "#374151"},
         },
         "xaxis": {"title": {"text": "Date", "standoff": 10}},
-        "yaxis": {"title": {"text": "Price", "standoff": 10}},
+        "yaxis": {"title": {"text": "Price", "standoff": 18}},
         "hovermode": "x unified",
         "legend": {"traceorder": "normal"},
-        "margin": {"t": 50},
+        "margin": {"t": 30, "l": 60, "r": 20, "b": 40},
     }
 
     return {"data": traces, "layout": layout}
@@ -575,6 +576,7 @@ def plot_combined_forecast(
             "x": 0.5,
             "xanchor": "center",
             "yanchor": "top",
+            "font": {"size": 14, "color": "#374151"},
         },
         "xaxis": {
             "title": {
@@ -585,7 +587,7 @@ def plot_combined_forecast(
         "yaxis": {
             "title": {
                 "text": "Price",
-                "standoff": 10,
+                "standoff": 18,
             }
         },
         "legend": {
@@ -597,7 +599,7 @@ def plot_combined_forecast(
             "bgcolor": "rgba(255, 255, 255, 0)",
         },
         "hovermode": "x unified",
-        "margin": {"t": 45, "l": 50, "r": 20, "b": 40},
+        "margin": {"t": 30, "l": 60, "r": 20, "b": 40},
     }
 
     return {"data": traces, "layout": layout}

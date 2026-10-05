@@ -198,6 +198,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     data.combined_plot_data.layout.title.y = 0.98;
                     data.combined_plot_data.layout.title.xanchor = 'center';
                     data.combined_plot_data.layout.title.yanchor = 'top';
+                    data.combined_plot_data.layout.title.font = {
+                        size: 14,
+                        color: '#374151'
+                    };
 
                     data.combined_plot_data.layout.legend = {
                         orientation: 'h',
@@ -207,7 +211,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         yanchor: 'top',
                         bgcolor: 'rgba(255, 255, 255, 0)'
                     };
-                    data.combined_plot_data.layout.margin = { t: 45, l: 50, r: 20, b: 40 };
+                    data.combined_plot_data.layout.margin = { t: 30, l: 60, r: 20, b: 40 };
+                    data.combined_plot_data.layout.yaxis.title = {
+                        text: 'Price',
+                        standoff: 18
+                    };
                     data.combined_plot_data.layout.yaxis.tickformat = '.0f';
                     data.combined_plot_data.layout.yaxis.hoverformat = '.0f';
 
