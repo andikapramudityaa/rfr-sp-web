@@ -336,6 +336,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 const evalPlotLineDiv = document.getElementById('eval-plot-line-div');
                 if (data.eval_plot_line_data && evalPlotLineDiv) {
+                    // Ensure traces use purple (actual) and soft red (predicted)
+                    if (data.eval_plot_line_data.data) {
+                        data.eval_plot_line_data.data.forEach(trace => {
+                            trace.line = trace.line || {};
+                            if (trace.name.includes('Actual')) {
+                                trace.line.color = '#6366f1';
+                                trace.line.width = trace.name.startsWith('Mean') ? 2.5 : 2;
+                            } else if (trace.name.includes('Predicted')) {
+                                trace.line.color = '#f87171';
+                                trace.line.dash = 'dash';
+                                trace.line.width = trace.name.startsWith('Mean') ? 2.5 : 2;
+                            }
+                        });
+                    }
                     // Ensure layout and yaxis exist before modifying
                     if (!data.eval_plot_line_data.layout) {
                         data.eval_plot_line_data.layout = {};
@@ -343,7 +357,31 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (!data.eval_plot_line_data.layout.yaxis) {
                         data.eval_plot_line_data.layout.yaxis = {};
                     }
+                    if (!data.eval_plot_line_data.layout.title) {
+                        data.eval_plot_line_data.layout.title = {};
+                    }
+                    data.eval_plot_line_data.layout.title.x = 0.5;
+                    data.eval_plot_line_data.layout.title.y = 0.98;
+                    data.eval_plot_line_data.layout.title.xanchor = 'center';
+                    data.eval_plot_line_data.layout.title.yanchor = 'top';
+                    data.eval_plot_line_data.layout.title.font = {
+                        size: 14,
+                        color: '#374151'
+                    };
+                    data.eval_plot_line_data.layout.legend = {
+                        orientation: 'h',
+                        x: 1.0,
+                        y: 0.98,
+                        xanchor: 'right',
+                        yanchor: 'top',
+                        bgcolor: 'rgba(255, 255, 255, 0)'
+                    };
+                    data.eval_plot_line_data.layout.margin = { t: 30, l: 60, r: 20, b: 40 };
                     // Apply tickformat and hoverformat for 0 decimal places
+                    data.eval_plot_line_data.layout.yaxis.title = {
+                        text: 'Price',
+                        standoff: 18
+                    };
                     data.eval_plot_line_data.layout.yaxis.tickformat = '.0f';
                     data.eval_plot_line_data.layout.yaxis.hoverformat = '.0f';
                     Plotly.newPlot(evalPlotLineDiv, data.eval_plot_line_data.data, data.eval_plot_line_data.layout, {

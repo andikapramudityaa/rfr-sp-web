@@ -2,14 +2,17 @@
 <div class="p-4 bg-white rounded-2xl shadow-md">
     <div class="flex flex-wrap justify-between items-center gap-3">
         <!-- Title & Collapsible Toggle on the left -->
-        <div class="flex items-center gap-3 cursor-pointer select-none" id="dataset-toggle-btn">
+        <div class="flex items-center gap-2">
             <h2 class="text-xl font-semibold text-gray-800">Dataset</h2>
-            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded-full transition-colors">
-                <span>{{ uploaded_files.paginator.count }} datasets</span>
-                <svg id="dataset-chevron" class="h-3.5 w-3.5 text-gray-500 transition-transform duration-200 {% if request.GET.page %}rotate-180{% endif %}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button id="dataset-toggle-btn"
+                    type="button"
+                    title="Toggle dataset table"
+                    aria-label="Toggle dataset table"
+                    class="flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 p-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <svg id="dataset-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
-            </span>
+            </button>
         </div>
 
         <!-- Actions on the right -->
@@ -37,8 +40,8 @@
         </div>
     </div>
 
-    <!-- Collapsible Table and Pagination Area (collapsed by default unless on a paginated page) -->
-    <div id="dataset-content" class="{% if not request.GET.page %}hidden{% endif %} mt-4 transition-all duration-200">
+    <!-- Collapsible Table and Pagination Area (collapsed by default) -->
+    <div id="dataset-content" class="hidden mt-4 transition-all duration-200">
         <div class="rounded-lg overflow-x-auto overflow-hidden border border-gray-200">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">

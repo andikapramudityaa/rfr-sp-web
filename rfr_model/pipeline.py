@@ -340,6 +340,8 @@ def plot_actual_vs_prediction_line(
     """
     Prepares comparison between actual and predicted prices for client-side plotting with Plotly.
     """
+    brand_purple = "#6366f1"
+    forecast_red = "#f87171"
     traces = []
 
     # Group by province to create a trace for each
@@ -351,7 +353,7 @@ def plot_actual_vs_prediction_line(
                 "y": group["Actual"].tolist(),
                 "mode": "lines",
                 "name": f"{province} - Actual",
-                "line": {"color": "blue"},
+                "line": {"color": brand_purple, "width": 2},
                 "visible": "legendonly",  # Initially hidden
             }
         )
@@ -363,7 +365,7 @@ def plot_actual_vs_prediction_line(
                 "y": group["Predicted"].tolist(),
                 "mode": "lines",
                 "name": f"{province} - Predicted",
-                "line": {"dash": "dash", "color": "red"},
+                "line": {"dash": "dash", "color": forecast_red, "width": 2},
                 "visible": "legendonly",  # Initially hidden
             }
         )
@@ -376,7 +378,7 @@ def plot_actual_vs_prediction_line(
             "y": df_mean["Actual"].tolist(),
             "mode": "lines",
             "name": "Mean - Actual",
-            "line": {"color": "darkblue", "width": 3},
+            "line": {"color": brand_purple, "width": 2.5},
             "visible": True,  # Initially visible
         }
     )
@@ -386,7 +388,7 @@ def plot_actual_vs_prediction_line(
             "y": df_mean["Predicted"].tolist(),
             "mode": "lines",
             "name": "Mean - Predicted",
-            "line": {"dash": "dash", "color": "darkred", "width": 3},
+            "line": {"dash": "dash", "color": forecast_red, "width": 2.5},
             "visible": True,  # Initially visible
         }
     )
@@ -403,7 +405,14 @@ def plot_actual_vs_prediction_line(
         "xaxis": {"title": {"text": "Date", "standoff": 10}},
         "yaxis": {"title": {"text": "Price", "standoff": 18}},
         "hovermode": "x unified",
-        "legend": {"traceorder": "normal"},
+        "legend": {
+            "orientation": "h",
+            "x": 1.0,
+            "y": 0.98,
+            "xanchor": "right",
+            "yanchor": "top",
+            "bgcolor": "rgba(255, 255, 255, 0)",
+        },
         "margin": {"t": 30, "l": 60, "r": 20, "b": 40},
     }
 
