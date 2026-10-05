@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <h2 class="text-xl font-semibold">Prediction Results</h2>
                             <div class="flex items-center gap-4">
                                 <div class="flex items-center gap-2">
-                                    <button id="prev-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <button id="prev-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
                                         <svg class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                                         </svg>
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                     <div class="w-48">
                                         <div class="relative">
                                             <label for="custom-province-select-button" class="block text-sm font-medium text-gray-700 sr-only">Province</label>
-                                            <button id="custom-province-select-button" type="button" class="relative w-full cursor-default rounded-full bg-white py-2 pl-3 pr-12 flex items-center justify-center shadow-sm border border-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm">
+                                            <button id="custom-province-select-button" type="button" class="relative w-full cursor-pointer rounded-full bg-white py-2 pl-3 pr-12 flex items-center justify-center shadow-sm border border-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm">
                                                 <span id="selected-province-text" class="block truncate">All Provinces</span>
                                                 <span class="pointer-events-none absolute inset-y-0 right-0 ml-3 flex items-center pr-4">
                                                     <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                             </div>
                                         </div>
                                     </div>
-                                    <button id="next-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <button id="next-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
                                         <svg class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                         </svg>
@@ -158,13 +158,13 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div id="prediction-output-container">
                                     <div class="border-b border-gray-200">
                                         <nav class="-mb-px flex space-x-6" aria-label="Tabs">
-                                            <button id="plot-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-500">
+                                            <button id="plot-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-500 cursor-pointer">
                                                 Plot
                                             </button>
-                                            <button id="table-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                            <button id="table-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 cursor-pointer">
                                                 Table
                                             </button>
-                                            <button id="eval-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                            <button id="eval-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 cursor-pointer">
                                                 Evaluation
                                             </button>
                                         </nav>

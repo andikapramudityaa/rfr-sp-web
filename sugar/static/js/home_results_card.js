@@ -17,14 +17,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tabName === 'plot') {
             tableContainer.classList.add('hidden');
             plotContainer.classList.remove('hidden');
-            plotTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm';
-            tableTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900';
+            plotTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm cursor-pointer';
+            tableTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900 cursor-pointer';
             activeTab = 'plot';
         } else if (tabName === 'table') {
             plotContainer.classList.add('hidden');
             tableContainer.classList.remove('hidden');
-            tableTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm';
-            plotTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900';
+            tableTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm cursor-pointer';
+            plotTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900 cursor-pointer';
             activeTab = 'table';
             if (!tableHasBeenLoaded) {
                 fetchAndRenderTable();
@@ -76,10 +76,10 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
                                 <h2 class="text-lg sm:text-xl font-bold text-gray-800 tracking-tight">Prediction Results</h2>
                                 <div class="flex items-center bg-gray-100/90 p-1 rounded-xl border border-gray-200/60 shadow-inner">
-                                    <button id="plot-tab-btn" type="button" class="px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm">
+                                    <button id="plot-tab-btn" type="button" class="px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm cursor-pointer">
                                         Plot
                                     </button>
-                                    <button id="table-tab-btn" type="button" class="px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900">
+                                    <button id="table-tab-btn" type="button" class="px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900 cursor-pointer">
                                         Table
                                     </button>
                                 </div>
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                             <!-- Province Selector on the right -->
                             <div class="flex items-center gap-2">
-                                <button id="prev-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Previous province">
+                                <button id="prev-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer" title="Previous province">
                                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                                     </svg>
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         </div>
                                     </div>
                                 </div>
-                                <button id="next-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Next province">
+                                <button id="next-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer" title="Next province">
                                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                     </svg>
