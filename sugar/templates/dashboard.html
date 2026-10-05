@@ -16,7 +16,7 @@
     {% include "components/upload_file_modal.html" %}
 {% endblock content %}
 {% block extra_js %}
-    <script src="https://cdn.plot.ly/plotly-3.3.0.min.js" charset="utf-8"></script>
+    <script src="{% static 'js/plotly.min.js' %}" charset="utf-8"></script>
     <script src="{% static 'js/modals.js' %}"></script>
     <script src="{% static 'js/dataset_card.js' %}"></script>
     <script src="{% static 'js/results_card.js' %}"></script>
