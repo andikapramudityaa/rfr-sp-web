@@ -17,18 +17,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tabName === 'plot') {
             tableContainer.classList.add('hidden');
             plotContainer.classList.remove('hidden');
-            plotTabBtn.classList.add('text-indigo-600', 'border-indigo-500');
-            plotTabBtn.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
-            tableTabBtn.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
-            tableTabBtn.classList.remove('text-indigo-600', 'border-indigo-500');
+            plotTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm';
+            tableTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900';
             activeTab = 'plot';
         } else if (tabName === 'table') {
             plotContainer.classList.add('hidden');
             tableContainer.classList.remove('hidden');
-            tableTabBtn.classList.add('text-indigo-600', 'border-indigo-500');
-            tableTabBtn.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
-            plotTabBtn.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
-            plotTabBtn.classList.remove('text-indigo-600', 'border-indigo-500');
+            tableTabBtn.className = 'px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm';
+            plotTabBtn.className = 'px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900';
             activeTab = 'table';
             if (!tableHasBeenLoaded) {
                 fetchAndRenderTable();
@@ -67,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(response => {
                 if (!response.ok) {
                     return response.json().then(err => {
-                        throw new Error(err.error || 'An unknown error occurred')
+                        throw new Error(err.error || 'An unknown error occurred');
                     });
                 }
                 return response.json();
@@ -75,62 +71,62 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(data => {
                 resultsContainer.innerHTML = `
                     <div class="p-4 bg-white rounded-2xl shadow-md">
-                        <div class="flex flex-wrap justify-between items-center mb-2 gap-4">
-                            <h2 class="text-xl font-semibold">Prediction Results</h2>
-                            <div class="flex items-center gap-4">
-                                <div class="flex items-center gap-2">
-                                    <button id="prev-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed">
-                                        <svg class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                                        </svg>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
+                            <!-- Title & Segmented Tabs on the left -->
+                            <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+                                <h2 class="text-lg sm:text-xl font-bold text-gray-800 tracking-tight">Prediction Results</h2>
+                                <div class="flex items-center bg-gray-100/90 p-1 rounded-xl border border-gray-200/60 shadow-inner">
+                                    <button id="plot-tab-btn" type="button" class="px-3.5 py-1 text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm">
+                                        Plot
                                     </button>
-                                    <div class="w-48">
-                                        <div class="relative">
-                                            <label for="custom-province-select-button" class="block text-sm font-medium text-gray-700 sr-only">Province</label>
-                                            <button id="custom-province-select-button" type="button" class="relative w-full cursor-default rounded-full bg-white py-2 pl-3 pr-12 flex items-center justify-center shadow-sm border border-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm">
-                                                <span id="selected-province-text" class="block truncate">All Provinces</span>
-                                                <span class="pointer-events-none absolute inset-y-0 right-0 ml-3 flex items-center pr-4">
-                                                    <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                                        <path fill-rule="evenodd" d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.75 9.75a.75.75 0 011.1 0L10 15.148l2.65-2.908a.75.75 0 011.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0l-3.25-3.5a.75.75 0 010-1.02z" clip-rule="evenodd" />
-                                                    </svg>
-                                                </span>
-                                            </button>
-                                            <div id="custom-province-options" class="absolute z-10 mt-2 w-full bg-white shadow-xl max-h-60 rounded-lg border border-gray-300 py-2 px-2 text-base overflow-auto focus:outline-none sm:text-sm hidden">
-                                                <!-- Options will be injected here by JavaScript -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <button id="next-province-btn" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed">
-                                        <svg class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                        </svg>
+                                    <button id="table-tab-btn" type="button" class="px-3.5 py-1 text-xs font-medium rounded-lg transition-all duration-150 text-gray-600 hover:text-gray-900">
+                                        Table
                                     </button>
                                 </div>
                             </div>
+
+                            <!-- Province Selector on the right -->
+                            <div class="flex items-center gap-2">
+                                <button id="prev-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Previous province">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                                    </svg>
+                                </button>
+                                <div class="w-44 sm:w-48">
+                                    <div class="relative">
+                                        <label for="custom-province-select-button" class="block text-sm font-medium text-gray-700 sr-only">Province</label>
+                                        <button id="custom-province-select-button" type="button" class="relative w-full cursor-pointer rounded-full bg-white py-1.5 pl-3.5 pr-8 flex items-center justify-between shadow-sm border border-gray-200 hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:text-xs">
+                                            <span id="selected-province-text" class="block truncate font-medium text-gray-700">All Provinces</span>
+                                            <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-gray-400">
+                                                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <path fill-rule="evenodd" d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.75 9.75a.75.75 0 011.1 0L10 15.148l2.65-2.908a.75.75 0 011.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0l-3.25-3.5a.75.75 0 010-1.02z" clip-rule="evenodd" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="custom-province-options" class="absolute z-30 mt-1.5 w-full bg-white shadow-xl max-h-60 rounded-xl border border-gray-200 py-1.5 px-1.5 text-xs overflow-auto focus:outline-none hidden">
+                                            <!-- Options will be injected here by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="next-province-btn" class="p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Next province">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-1 gap-6">
-                            <div id="prediction-output-container">
-                                    <div class="border-b border-gray-200">
-                                        <nav class="-mb-px flex space-x-6" aria-label="Tabs">
-                                            <button id="plot-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-500">
-                                                Plot
-                                            </button>
-                                            <button id="table-tab-btn" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
-                                                Table
-                                            </button>
-                                        </nav>
-                                    </div>
-                                    <div id="plot-container" class="py-4">
-                                        <div id="combined-plot-div" class="rounded-lg" style="height: 400px;"></div>
-                                    </div>
-                                    <div id="table-container" class="hidden py-4">
-                                        <div id="table-summary" class="mb-4">
-                                            <!-- Summary cards will be injected here -->
-                                        </div>
-                                        <div id="table-content-area" class="rounded-lg overflow-y-auto max-h-96 border border-gray-200">
-                                            <!-- Table content loads here -->
-                                        </div>
-                                    </div>
+
+                        <!-- Output Container -->
+                        <div id="prediction-output-container">
+                            <div id="plot-container">
+                                <div id="combined-plot-div" class="rounded-lg" style="height: 420px;"></div>
+                            </div>
+                            <div id="table-container" class="hidden">
+                                <div id="table-summary" class="mb-4">
+                                    <!-- Summary cards will be injected here -->
+                                </div>
+                                <div id="table-content-area" class="rounded-lg overflow-y-auto max-h-96 border border-gray-200">
+                                    <!-- Table content loads here -->
                                 </div>
                             </div>
                         </div>
@@ -166,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 };
 
-                // --- Start of new logic to update metrics ---
+                // --- Start of logic to update metrics ---
                 const rmseValueElement = document.getElementById('rmse-value');
                 const mapeValueElement = document.getElementById('mape-value');
 
@@ -184,12 +180,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     rmseValueElement.textContent = rmse;
                     mapeValueElement.textContent = mape;
                 }
-                // --- End of new logic ---
+                // --- End of metrics logic ---
 
-                // --- Start of existing logic to update plot and latest prediction ---
+                // --- Start of plot and latest prediction logic ---
                 const combinedPlotDiv = document.getElementById('combined-plot-div');
                 if (data.combined_plot_data && combinedPlotDiv) {
-                    // Ensure layout, yaxis, and legend exist before modifying
                     if (!data.combined_plot_data.layout) {
                         data.combined_plot_data.layout = {};
                     }
@@ -213,7 +208,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         bgcolor: 'rgba(255, 255, 255, 0)'
                     };
                     data.combined_plot_data.layout.margin = { t: 45, l: 50, r: 20, b: 40 };
-                    // Apply tickformat and hoverformat for 0 decimal places
                     data.combined_plot_data.layout.yaxis.tickformat = '.0f';
                     data.combined_plot_data.layout.yaxis.hoverformat = '.0f';
 
@@ -236,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (latestPredictionPriceElement && data.combined_plot_data.data.length > 0) {
                         const forecastTraces = data.combined_plot_data.data.filter(trace => trace.name && trace.name.includes('Forecast'));
                         if (forecastTraces.length > 0) {
-                            const lastForecastTrace = forecastTraces[forecastTraces.length - 1]; // Get the last forecast trace
+                            const lastForecastTrace = forecastTraces[forecastTraces.length - 1];
                             const lastDate = lastForecastTrace.x[lastForecastTrace.x.length - 1];
                             const lastPrice = lastForecastTrace.y[lastForecastTrace.y.length - 1];
 
@@ -283,7 +277,6 @@ document.addEventListener('DOMContentLoaded', function () {
                             }
                         }
                     }
-
                 }
 
                 // Clear previous options
@@ -299,9 +292,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     // Add click listener for selection
                     optionDiv.addEventListener('click', () => {
-                        selectedProvinceText.textContent = (province === "All" ? "All Provinces" : province); // Ensure "All Provinces" is displayed
+                        selectedProvinceText.textContent = (province === "All" ? "All Provinces" : province);
                         currentProvince = province;
-                        customProvinceOptions.classList.add('hidden'); // Hide options after selection
+                        customProvinceOptions.classList.add('hidden');
                         fetchAndRenderResults();
                         tableHasBeenLoaded = false;
                     });
@@ -312,14 +305,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Toggle dropdown visibility
                 customProvinceSelectButton.addEventListener('click', (event) => {
-                    event.stopPropagation(); // Prevent document click from immediately closing
+                    event.stopPropagation();
                     customProvinceOptions.classList.toggle('hidden');
                 });
 
                 // Close dropdown when clicking outside
                 document.addEventListener('click', (event) => {
-                    // Check if the click occurred outside the dropdown button and options container
-                    const dropdownContainer = customProvinceSelectButton.closest('.relative'); // Assuming the relative div is the container
+                    const dropdownContainer = customProvinceSelectButton.closest('.relative');
                     if (dropdownContainer && !dropdownContainer.contains(event.target)) {
                         customProvinceOptions.classList.add('hidden');
                     }
@@ -335,7 +327,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // After rendering, ensure the correct tab is displayed
                 switchTab(activeTab);
-
             })
             .catch(error => {
                 resultsContainer.innerHTML = `
@@ -378,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(response => {
                 if (!response.ok) {
                     return response.json().then(err => {
-                        throw new Error(err.error || 'An unknown error occurred')
+                        throw new Error(err.error || 'An unknown error occurred');
                     });
                 }
                 return response.json();
