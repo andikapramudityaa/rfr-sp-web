@@ -1,4 +1,22 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // --- Dataset Collapsible Toggle ---
+    const datasetToggleBtn = document.getElementById('dataset-toggle-btn');
+    const datasetContent = document.getElementById('dataset-content');
+    const datasetChevron = document.getElementById('dataset-chevron');
+
+    if (datasetToggleBtn && datasetContent) {
+        datasetToggleBtn.addEventListener('click', function () {
+            const isHidden = datasetContent.classList.toggle('hidden');
+            if (datasetChevron) {
+                if (isHidden) {
+                    datasetChevron.classList.remove('rotate-180');
+                } else {
+                    datasetChevron.classList.add('rotate-180');
+                }
+            }
+        });
+    }
+
     // --- Training Logic ---
     const trainButton = document.getElementById('train-all-btn');
     const confirmTrainBtn = document.getElementById('confirm-train-btn');
