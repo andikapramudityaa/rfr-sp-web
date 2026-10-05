@@ -5,14 +5,14 @@
             <span class="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Forecast for <span id="latest-prediction-date" class="text-gray-700 font-semibold normal-case">Loading...</span>
             </span>
-            <div class="relative group inline-flex items-center">
+            <div class="has-tooltip relative group inline-flex items-center cursor-pointer">
                 <span id="latest-prediction-delta"
-                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                     Loading...
                 </span>
                 <!-- Tooltip for Delta -->
-                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-150">
-                    <div class="bg-gray-900 text-white text-[11px] rounded-md py-1 px-2.5 whitespace-nowrap shadow-lg">
+                <div class="tooltip-popup absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center pointer-events-none z-50 transition-all duration-150 max-w-[85vw]">
+                    <div class="bg-gray-900 text-white text-[11px] rounded-md py-1 px-2.5 whitespace-nowrap shadow-xl">
                         <span id="latest-prediction-delta-tooltip">Compared from last actual price</span>
                     </div>
                     <div class="w-1.5 h-1.5 bg-gray-900 rotate-45 -mt-0.5"></div>
@@ -37,7 +37,7 @@
     <!-- Right: Inline Metrics & Training Info -->
     <div class="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
         <!-- Metric 1: RMSE -->
-        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+        <div class="has-tooltip relative group flex items-center gap-2.5 cursor-pointer">
             <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
                 {% include "icons/signal.svg" %}
             </div>
@@ -49,12 +49,12 @@
                     </svg>
                 </div>
                 <p class="text-sm font-bold text-gray-900">
-                    Avg. error · <span id="rmse-value">{% if rmse %}Rp {{ rmse|floatformat:"2" }}{% else %}N/A{% endif %}</span>
+                    Typical error · <span id="rmse-value">{% if rmse %}Rp {{ rmse|floatformat:"2" }}{% else %}N/A{% endif %}</span>
                 </p>
             </div>
 
             <!-- Tooltip for RMSE -->
-            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+            <div class="tooltip-popup absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
                 <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
                     Root Mean Squared Error (RMSE) in Rupiah
                 </div>
@@ -65,7 +65,7 @@
         <div class="hidden sm:block h-8 w-px bg-gray-200/70"></div>
 
         <!-- Metric 2: MAPE -->
-        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+        <div class="has-tooltip relative group flex items-center gap-2.5 cursor-pointer">
             <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
                 {% include "icons/chart.svg" %}
             </div>
@@ -82,7 +82,7 @@
             </div>
 
             <!-- Tooltip for MAPE -->
-            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+            <div class="tooltip-popup absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
                 <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
                     Mean Absolute Percentage Error (MAPE) in Percentage
                 </div>
@@ -93,7 +93,7 @@
         <div class="hidden sm:block h-8 w-px bg-gray-200/70"></div>
 
         <!-- Metric 3: Last Model Training with Tooltip for Training Range -->
-        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+        <div class="has-tooltip relative group flex items-center gap-2.5 cursor-pointer">
             <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
                 {% include "icons/calendar-1.svg" %}
             </div>
@@ -114,15 +114,36 @@
             </div>
 
             <!-- Tooltip for Training Range -->
-            <div class="absolute bottom-full right-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+            <div class="tooltip-popup absolute bottom-full right-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-end sm:items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
                 <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
                     <span class="text-gray-400">Training Range:</span>
                     <span class="font-semibold text-white ml-1">
                         {% if training_date_range %}{{ training_date_range }}{% else %}No training data available{% endif %}
                     </span>
                 </div>
-                <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1 hidden sm:block"></div>
+                <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1 mr-4 sm:mr-0"></div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tooltipWrappers = document.querySelectorAll('.has-tooltip');
+    tooltipWrappers.forEach(wrapper => {
+        wrapper.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const tooltip = wrapper.querySelector('.tooltip-popup');
+            if (!tooltip) return;
+            const isOpen = tooltip.classList.contains('!flex');
+            document.querySelectorAll('.tooltip-popup.!flex').forEach(t => t.classList.remove('!flex'));
+            if (!isOpen) {
+                tooltip.classList.add('!flex');
+            }
+        });
+    });
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.tooltip-popup.!flex').forEach(t => t.classList.remove('!flex'));
+    });
+});
+</script>

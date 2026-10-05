@@ -103,8 +103,21 @@ document.addEventListener('DOMContentLoaded', function () {
                                                 </svg>
                                             </span>
                                         </button>
-                                        <div id="custom-province-options" class="absolute z-30 mt-1.5 w-full bg-white shadow-xl max-h-60 rounded-xl border border-gray-200 py-1.5 px-1.5 text-xs overflow-auto focus:outline-none hidden">
-                                            <!-- Options will be injected here by JavaScript -->
+                                        <div id="custom-province-dropdown" class="absolute z-30 mt-1.5 w-56 right-0 bg-white shadow-xl rounded-xl border border-gray-200 p-1.5 text-xs focus:outline-none hidden">
+                                            <div class="p-1 mb-1 border-b border-gray-100">
+                                                <div class="relative flex items-center">
+                                                    <input id="province-search-input" type="text" placeholder="Search province..." class="w-full pl-7 pr-2 py-1 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 placeholder-gray-400" autocomplete="off" />
+                                                    <svg class="h-3.5 w-3.5 text-gray-400 absolute left-2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div id="custom-province-options" class="max-h-52 overflow-y-auto space-y-0.5">
+                                                <!-- Options will be injected here by JavaScript -->
+                                            </div>
+                                            <div id="province-no-results" class="py-3 text-center text-xs text-gray-400 hidden">
+                                                No province found
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -135,7 +148,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 const customProvinceSelectButton = document.getElementById('custom-province-select-button');
                 const selectedProvinceText = document.getElementById('selected-province-text');
+                const customProvinceDropdown = document.getElementById('custom-province-dropdown');
                 const customProvinceOptions = document.getElementById('custom-province-options');
+                const provinceSearchInput = document.getElementById('province-search-input');
+                const provinceNoResults = document.getElementById('province-no-results');
                 plotTabBtn = document.getElementById('plot-tab-btn');
                 tableTabBtn = document.getElementById('table-tab-btn');
                 plotContainer = document.getElementById('plot-container');
@@ -287,41 +303,87 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 }
 
-                // Clear previous options
-                customProvinceOptions.innerHTML = '';
+                // Function to render filtered options
+                function renderProvinceOptions(filterText = '') {
+                    customProvinceOptions.innerHTML = '';
+                    const lowerFilter = filterText.toLowerCase().trim();
+                    let matchCount = 0;
 
-                // Populate custom dropdown with options
-                data.provinces.forEach(province => {
-                    const optionDiv = document.createElement('div');
-                    optionDiv.dataset.value = province;
-                    optionDiv.textContent = province === "All" ? "All Provinces" : province;
-                    optionDiv.classList.add('text-gray-900', 'relative', 'cursor-default', 'select-none', 'py-2', 'px-4', 'rounded-full', 'hover:bg-indigo-600', 'hover:text-white');
-                    customProvinceOptions.appendChild(optionDiv);
+                    data.provinces.forEach(province => {
+                        const displayName = province === "All" ? "All Provinces" : province;
+                        if (lowerFilter && !displayName.toLowerCase().includes(lowerFilter)) {
+                            return;
+                        }
+                        matchCount++;
 
-                    // Add click listener for selection
-                    optionDiv.addEventListener('click', () => {
-                        selectedProvinceText.textContent = (province === "All" ? "All Provinces" : province);
-                        currentProvince = province;
-                        customProvinceOptions.classList.add('hidden');
-                        fetchAndRenderResults();
-                        tableHasBeenLoaded = false;
+                        const optionDiv = document.createElement('div');
+                        optionDiv.dataset.value = province;
+                        optionDiv.textContent = displayName;
+                        optionDiv.classList.add(
+                            'text-gray-800', 'relative', 'cursor-pointer', 'select-none', 
+                            'py-1.5', 'px-3', 'rounded-lg', 'hover:bg-indigo-50', 'hover:text-indigo-600', 
+                            'transition-colors', 'text-xs'
+                        );
+                        if (province === (data.selected_province || currentProvince)) {
+                            optionDiv.classList.add('bg-indigo-50', 'font-semibold', 'text-indigo-600');
+                        }
+
+                        // Add click listener for selection
+                        optionDiv.addEventListener('click', () => {
+                            selectedProvinceText.textContent = displayName;
+                            currentProvince = province;
+                            customProvinceDropdown.classList.add('hidden');
+                            if (provinceSearchInput) provinceSearchInput.value = '';
+                            fetchAndRenderResults();
+                            tableHasBeenLoaded = false;
+                        });
+
+                        customProvinceOptions.appendChild(optionDiv);
                     });
-                });
+
+                    if (provinceNoResults) {
+                        if (matchCount === 0) {
+                            provinceNoResults.classList.remove('hidden');
+                        } else {
+                            provinceNoResults.classList.add('hidden');
+                        }
+                    }
+                }
+
+                renderProvinceOptions();
 
                 // Set initial selected value text
                 selectedProvinceText.textContent = data.selected_province === "All" ? "All Provinces" : data.selected_province;
 
+                // Search input event listeners
+                if (provinceSearchInput) {
+                    provinceSearchInput.addEventListener('input', (e) => {
+                        renderProvinceOptions(e.target.value);
+                    });
+                    provinceSearchInput.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
+                    provinceSearchInput.addEventListener('keydown', (e) => {
+                        e.stopPropagation();
+                    });
+                }
+
                 // Toggle dropdown visibility
                 customProvinceSelectButton.addEventListener('click', (event) => {
                     event.stopPropagation();
-                    customProvinceOptions.classList.toggle('hidden');
+                    const isHidden = customProvinceDropdown.classList.toggle('hidden');
+                    if (!isHidden && provinceSearchInput) {
+                        provinceSearchInput.value = '';
+                        renderProvinceOptions('');
+                        setTimeout(() => provinceSearchInput.focus(), 50);
+                    }
                 });
 
                 // Close dropdown when clicking outside
                 document.addEventListener('click', (event) => {
                     const dropdownContainer = customProvinceSelectButton.closest('.relative');
                     if (dropdownContainer && !dropdownContainer.contains(event.target)) {
-                        customProvinceOptions.classList.add('hidden');
+                        customProvinceDropdown.classList.add('hidden');
                     }
                 });
 

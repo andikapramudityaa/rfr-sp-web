@@ -498,6 +498,7 @@ def plot_combined_forecast(
     df_historical: pd.DataFrame,
     df_predicted: pd.DataFrame,
     title: str = "Forecasted Sugar Prices",
+    rmse: float = None,
 ):
     """
     Prepares historical and forecasted sugar prices data for client-side plotting with Plotly.
@@ -507,6 +508,10 @@ def plot_combined_forecast(
 
     # Sort historical data to ensure chronological plotting
     df_historical = df_historical.sort_values("Date")
+
+    # Brand and forecast colors
+    brand_purple = "#6366f1"
+    forecast_red = "#f87171"
 
     # Historical data trace
     if (
@@ -522,7 +527,7 @@ def plot_combined_forecast(
                     "y": hist_data["Price"].tolist(),
                     "mode": "lines",
                     "name": f"{province} Historical",
-                    "line": {"color": "blue"},
+                    "line": {"color": brand_purple, "width": 2.5},
                 }
             )
     else:
@@ -533,14 +538,14 @@ def plot_combined_forecast(
                 "y": df_historical["Price"].tolist(),
                 "mode": "lines",
                 "name": "Historical",
-                "line": {"color": "blue"},
+                "line": {"color": brand_purple, "width": 2.5},
             }
         )
 
     # Sort predicted data to ensure chronological plotting
     df_predicted = df_predicted.sort_values("Date")
 
-    # Predicted data trace
+    # Predicted data trace & confidence bands
     if (
         "Province" in df_predicted.columns
         and len(df_predicted["Province"].unique()) > 1
@@ -548,24 +553,86 @@ def plot_combined_forecast(
         # Plotting individual provinces
         for province in df_predicted["Province"].unique():
             pred_data = df_predicted[df_predicted["Province"] == province]
+            dates_list = pred_data["Date"].dt.strftime("%Y-%m-%d").tolist()
+            preds_list = pred_data["Prediction"].tolist()
+
+            if rmse is not None and rmse > 0:
+                upper_y = [round(y + rmse, 2) for y in preds_list]
+                lower_y = [round(max(0, y - rmse), 2) for y in preds_list]
+                traces.append(
+                    {
+                        "x": dates_list,
+                        "y": upper_y,
+                        "mode": "lines",
+                        "line": {"width": 0, "color": "transparent"},
+                        "showlegend": False,
+                        "hoverinfo": "skip",
+                        "name": f"{province} Upper",
+                    }
+                )
+                traces.append(
+                    {
+                        "x": dates_list,
+                        "y": lower_y,
+                        "mode": "lines",
+                        "line": {"width": 0, "color": "transparent"},
+                        "fill": "tonexty",
+                        "fillcolor": "rgba(248, 113, 113, 0.14)",
+                        "name": f"{province} Confidence Band",
+                        "showlegend": False,
+                        "hoverinfo": "skip",
+                    }
+                )
+
             traces.append(
                 {
-                    "x": pred_data["Date"].dt.strftime("%Y-%m-%d").tolist(),
-                    "y": pred_data["Prediction"].tolist(),
+                    "x": dates_list,
+                    "y": preds_list,
                     "mode": "lines",
                     "name": f"{province} Forecast",
-                    "line": {"dash": "dash", "color": "red"},
+                    "line": {"dash": "dash", "color": forecast_red, "width": 2},
                 }
             )
     else:
         # Plotting mean or a single province
+        dates_list = df_predicted["Date"].dt.strftime("%Y-%m-%d").tolist()
+        preds_list = df_predicted["Prediction"].tolist()
+
+        if rmse is not None and rmse > 0:
+            upper_y = [round(y + rmse, 2) for y in preds_list]
+            lower_y = [round(max(0, y - rmse), 2) for y in preds_list]
+            traces.append(
+                {
+                    "x": dates_list,
+                    "y": upper_y,
+                    "mode": "lines",
+                    "line": {"width": 0, "color": "transparent"},
+                    "showlegend": False,
+                    "hoverinfo": "skip",
+                    "name": "Confidence Upper",
+                }
+            )
+            traces.append(
+                {
+                    "x": dates_list,
+                    "y": lower_y,
+                    "mode": "lines",
+                    "line": {"width": 0, "color": "transparent"},
+                    "fill": "tonexty",
+                    "fillcolor": "rgba(248, 113, 113, 0.14)",
+                    "name": "Confidence Band",
+                    "showlegend": False,
+                    "hoverinfo": "skip",
+                }
+            )
+
         traces.append(
             {
-                "x": df_predicted["Date"].dt.strftime("%Y-%m-%d").tolist(),
-                "y": df_predicted["Prediction"].tolist(),
+                "x": dates_list,
+                "y": preds_list,
                 "mode": "lines",
                 "name": "Forecast",
-                "line": {"dash": "dash", "color": "red"},
+                "line": {"dash": "dash", "color": forecast_red, "width": 2},
             }
         )
 

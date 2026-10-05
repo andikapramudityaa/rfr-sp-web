@@ -219,9 +219,21 @@ def prediction_results_view(request):
                 df_historical_for_plot["Date"] >= six_months_before
             ].copy()
 
+        # Determine RMSE for confidence band
+        rmse_val = None
+        if evaluation_metrics:
+            if selected_province and selected_province != "All":
+                p_metrics = evaluation_metrics.get("by_province", {}).get(selected_province)
+                if p_metrics and "RMSE" in p_metrics:
+                    rmse_val = p_metrics["RMSE"]
+            if rmse_val is None:
+                ov_metrics = evaluation_metrics.get("overall", {})
+                if ov_metrics and "RMSE" in ov_metrics:
+                    rmse_val = ov_metrics["RMSE"]
+
         # Generate Plotly data dynamically
         plotly_combined_plot_data = plot_combined_forecast(
-            df_historical_for_plot, df_predicted_for_plot, title=plot_title
+            df_historical_for_plot, df_predicted_for_plot, title=plot_title, rmse=rmse_val
         )
 
         last_observed_price = None
