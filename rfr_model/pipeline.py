@@ -571,7 +571,7 @@ def plot_combined_forecast(
     layout = {
         "title": {
             "text": title,
-            "y": 0.95,
+            "y": 0.98,
             "x": 0.5,
             "xanchor": "center",
             "yanchor": "top",
@@ -588,8 +588,16 @@ def plot_combined_forecast(
                 "standoff": 10,
             }
         },
+        "legend": {
+            "orientation": "h",
+            "x": 1.0,
+            "y": 0.98,
+            "xanchor": "right",
+            "yanchor": "top",
+            "bgcolor": "rgba(255, 255, 255, 0)",
+        },
         "hovermode": "x unified",
-        "margin": {"t": 50},
+        "margin": {"t": 45, "l": 50, "r": 20, "b": 40},
     }
 
     return {"data": traces, "layout": layout}

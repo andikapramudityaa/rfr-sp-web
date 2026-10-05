@@ -32,8 +32,10 @@ def home(request):
         try:
             df_transformed = joblib.load(paths["df_transformed_path"])
             if not df_transformed.empty and "Date" in df_transformed.columns:
-                min_date = df_transformed["Date"].min().strftime("%d-%m-%Y")
-                max_date = df_transformed["Date"].max().strftime("%d-%m-%Y")
+                min_d = df_transformed["Date"].min()
+                max_d = df_transformed["Date"].max()
+                min_date = f"{min_d.day} {min_d.strftime('%b %Y')}"
+                max_date = f"{max_d.day} {max_d.strftime('%b %Y')}"
                 training_date_range = f"{min_date} to {max_date}"
         except Exception:
             pass

@@ -1,75 +1,127 @@
-<div class="mb-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
-    <div class="p-4 bg-white rounded-2xl shadow-md flex flex-col justify-between">
-        <div>
-            <h3 class="text-xl font-bold text-gray-800 mb-3">Model Overview</h3>
-            <div class="space-y-3 text-sm text-gray-700">
-                <div class="flex items-center">
-                    <div class="bg-indigo-500 rounded-full p-2 mr-2 text-white">{% include "icons/calendar-1.svg" %}</div>
-                    <div>
-                        <p class="font-semibold">Last Model Training</p>
-                        {% if last_trained_timestamp %}
-                            <p>{{ last_trained_timestamp|date:"d-m-Y H:i" }}</p>
-                        {% else %}
-                            <p class="text-gray-500">N/A (Model not yet trained)</p>
-                        {% endif %}
+<div class="mb-6 bg-white rounded-2xl shadow-md p-4 lg:px-6 lg:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <!-- Left: Latest Prediction Hero -->
+    <div class="flex flex-col justify-center">
+        <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                Forecast for <span id="latest-prediction-date" class="text-gray-700 font-semibold normal-case">Loading...</span>
+            </span>
+            <div class="relative group inline-flex items-center">
+                <span id="latest-prediction-delta"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
+                    Loading...
+                </span>
+                <!-- Tooltip for Delta -->
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-150">
+                    <div class="bg-gray-900 text-white text-[11px] rounded-md py-1 px-2.5 whitespace-nowrap shadow-lg">
+                        <span id="latest-prediction-delta-tooltip">Compared from last actual price</span>
                     </div>
-                </div>
-                <div class="flex items-center">
-                    <div class="bg-indigo-500 rounded-full p-2 mr-2 text-white">{% include "icons/calendar-2.svg" %}</div>
-                    <div>
-                        <p class="font-semibold">Training Data Range</p>
-                        {% if training_date_range %}
-                            <p>{{ training_date_range }}</p>
-                        {% else %}
-                            <p class="text-gray-500">N/A (No training data available)</p>
-                        {% endif %}
-                    </div>
+                    <div class="w-1.5 h-1.5 bg-gray-900 rotate-45 -mt-0.5"></div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="p-4 bg-white rounded-2xl shadow-md flex flex-col justify-center text-center">
-        <h3 class="text-xl font-bold text-gray-800 mb-2">Latest Prediction</h3>
-        <p id="latest-prediction-province"
-           class="text-xs font-medium text-gray-600 mb-2">Loading province...</p>
-        <p id="latest-prediction-date" class="text-sm text-gray-500 mb-4">Loading date...</p>
-        <div class="flex items-baseline justify-center">
-            <p id="latest-prediction-price"
-               class="text-2xl lg:text-3xl font-extrabold text-white bg-indigo-500 px-4 py-2 rounded-full">
+            <span id="latest-prediction-province"
+                  class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100/80">
                 Loading...
-            </p>
+            </span>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+            <span id="latest-prediction-price"
+                  class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+                Loading...
+            </span>
+            <span id="latest-prediction-unit" class="text-xs font-semibold text-gray-400">
+                / kg
+            </span>
         </div>
     </div>
-    <div class="p-4 bg-white rounded-2xl shadow-md flex flex-col justify-between">
-        <div>
-            <h3 class="text-xl font-bold text-gray-800 mb-3">Performance Metrics</h3>
-            <div class="space-y-3 text-sm text-gray-700">
-                <div class="flex items-center">
-                    <div class="bg-indigo-500 rounded-full p-2 mr-2 text-white">{% include "icons/signal.svg" %}</div>
-                    <div>
-                        <p class="font-semibold">Average Error in Rupiah</p>
-                        <p class="text-gray-600">
-                            {% if rmse %}
-                                <span id="rmse-value" class="font-medium text-gray-900">{{ rmse|floatformat:"2" }}</span>
-                            {% else %}
-                                <span id="rmse-value">N/A</span>
-                            {% endif %}
-                        </p>
-                    </div>
+
+    <!-- Right: Inline Metrics & Training Info -->
+    <div class="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+        <!-- Metric 1: RMSE -->
+        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+            <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
+                {% include "icons/signal.svg" %}
+            </div>
+            <div>
+                <div class="flex items-center gap-1">
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">RMSE</p>
+                    <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
                 </div>
-                <div class="flex items-center">
-                    <div class="bg-indigo-500 rounded-full p-2 mr-2 text-white">{% include "icons/chart.svg" %}</div>
-                    <div>
-                        <p class="font-semibold">Average Error in Percentage</p>
-                        <p class="text-gray-600">
-                            {% if mape %}
-                                <span id="mape-value" class="font-medium text-gray-900">{{ mape|floatformat:"2" }}%</span>
-                            {% else %}
-                                <span id="mape-value">N/A</span>
-                            {% endif %}
-                        </p>
-                    </div>
+                <p class="text-sm font-bold text-gray-900">
+                    Avg. error · <span id="rmse-value">{% if rmse %}Rp {{ rmse|floatformat:"2" }}{% else %}N/A{% endif %}</span>
+                </p>
+            </div>
+
+            <!-- Tooltip for RMSE -->
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+                <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
+                    Root Mean Squared Error (RMSE) in Rupiah
                 </div>
+                <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
+            </div>
+        </div>
+
+        <div class="hidden sm:block h-8 w-px bg-gray-200/70"></div>
+
+        <!-- Metric 2: MAPE -->
+        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+            <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
+                {% include "icons/chart.svg" %}
+            </div>
+            <div>
+                <div class="flex items-center gap-1">
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">MAPE</p>
+                    <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <p class="text-sm font-bold text-gray-900">
+                    Avg. error · <span id="mape-value">{% if mape %}{{ mape|floatformat:"2" }}%{% else %}N/A{% endif %}</span>
+                </p>
+            </div>
+
+            <!-- Tooltip for MAPE -->
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+                <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
+                    Mean Absolute Percentage Error (MAPE) in Percentage
+                </div>
+                <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
+            </div>
+        </div>
+
+        <div class="hidden sm:block h-8 w-px bg-gray-200/70"></div>
+
+        <!-- Metric 3: Last Model Training with Tooltip for Training Range -->
+        <div class="relative group flex items-center gap-2.5 cursor-pointer">
+            <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
+                {% include "icons/calendar-1.svg" %}
+            </div>
+            <div>
+                <div class="flex items-center gap-1">
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">Last Trained</p>
+                    <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <p class="text-sm font-bold text-gray-900">
+                    {% if last_trained_timestamp %}
+                        {{ last_trained_timestamp|date:"j M Y, H:i" }}
+                    {% else %}
+                        <span class="text-gray-400">N/A</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Tooltip for Training Range -->
+            <div class="absolute bottom-full right-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 transition-all duration-200">
+                <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
+                    <span class="text-gray-400">Training Range:</span>
+                    <span class="font-semibold text-white ml-1">
+                        {% if training_date_range %}{{ training_date_range }}{% else %}No training data available{% endif %}
+                    </span>
+                </div>
+                <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1 hidden sm:block"></div>
             </div>
         </div>
     </div>

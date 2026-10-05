@@ -224,6 +224,25 @@ def prediction_results_view(request):
             df_historical_for_plot, df_predicted_for_plot, title=plot_title
         )
 
+        last_observed_price = None
+        last_observed_date = None
+        if not df_historical_for_plot.empty and "Price" in df_historical_for_plot.columns:
+            last_observed_price = float(df_historical_for_plot["Price"].iloc[-1])
+            d_hist = df_historical_for_plot["Date"].iloc[-1]
+            last_observed_date = f"{d_hist.day} {d_hist.strftime('%b %Y')}"
+
+        latest_predicted_price = None
+        latest_predicted_date = None
+        if not df_predicted_for_plot.empty:
+            pred_col = "Prediction" if "Prediction" in df_predicted_for_plot.columns else "Price"
+            latest_predicted_price = float(df_predicted_for_plot[pred_col].iloc[-1])
+            d_pred = df_predicted_for_plot["Date"].iloc[-1]
+            latest_predicted_date = f"{d_pred.day} {d_pred.strftime('%b %Y')}"
+
+        price_delta_percent = None
+        if last_observed_price is not None and latest_predicted_price is not None and last_observed_price != 0:
+            price_delta_percent = round(((latest_predicted_price - last_observed_price) / last_observed_price) * 100, 2)
+
         return JsonResponse(
             {
                 "forecast_table": forecast_table_html,
@@ -238,6 +257,11 @@ def prediction_results_view(request):
                 "price_type": sugar_type,
                 "highest_prediction": highest_prediction,
                 "lowest_prediction": lowest_prediction,
+                "last_observed_price": last_observed_price,
+                "last_observed_date": last_observed_date,
+                "latest_predicted_price": latest_predicted_price,
+                "latest_predicted_date": latest_predicted_date,
+                "price_delta_percent": price_delta_percent,
                 "debug_metrics_path": paths["evaluation_metrics_path"],  # For debugging
             }
         )

@@ -178,24 +178,41 @@ document.addEventListener('DOMContentLoaded', function () {
                         metrics = data.evaluation_metrics.overall;
                     }
 
-                    const rmse = metrics ? metrics.RMSE.toFixed(2) : 'N/A';
-                    const mape = metrics ? metrics.MAPE.toFixed(2) : 'N/A';
+                    const rmse = metrics ? `Rp ${metrics.RMSE.toFixed(2)}` : 'N/A';
+                    const mape = metrics ? `${metrics.MAPE.toFixed(2)}%` : 'N/A';
 
                     rmseValueElement.textContent = rmse;
-                    mapeValueElement.textContent = `${mape}%`;
+                    mapeValueElement.textContent = mape;
                 }
                 // --- End of new logic ---
 
                 // --- Start of existing logic to update plot and latest prediction ---
                 const combinedPlotDiv = document.getElementById('combined-plot-div');
                 if (data.combined_plot_data && combinedPlotDiv) {
-                    // Ensure layout and yaxis exist before modifying
+                    // Ensure layout, yaxis, and legend exist before modifying
                     if (!data.combined_plot_data.layout) {
                         data.combined_plot_data.layout = {};
                     }
                     if (!data.combined_plot_data.layout.yaxis) {
                         data.combined_plot_data.layout.yaxis = {};
                     }
+                    if (!data.combined_plot_data.layout.title) {
+                        data.combined_plot_data.layout.title = {};
+                    }
+                    data.combined_plot_data.layout.title.x = 0.5;
+                    data.combined_plot_data.layout.title.y = 0.98;
+                    data.combined_plot_data.layout.title.xanchor = 'center';
+                    data.combined_plot_data.layout.title.yanchor = 'top';
+
+                    data.combined_plot_data.layout.legend = {
+                        orientation: 'h',
+                        x: 1.0,
+                        y: 0.98,
+                        xanchor: 'right',
+                        yanchor: 'top',
+                        bgcolor: 'rgba(255, 255, 255, 0)'
+                    };
+                    data.combined_plot_data.layout.margin = { t: 45, l: 50, r: 20, b: 40 };
                     // Apply tickformat and hoverformat for 0 decimal places
                     data.combined_plot_data.layout.yaxis.tickformat = '.0f';
                     data.combined_plot_data.layout.yaxis.hoverformat = '.0f';
@@ -208,13 +225,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     const latestPredictionDateElement = document.getElementById('latest-prediction-date');
                     const latestPredictionPriceElement = document.getElementById('latest-prediction-price');
                     const latestPredictionProvinceElement = document.getElementById('latest-prediction-province');
-                    // ... (rest of the plot logic is unchanged)
+                    const latestPredictionDeltaElement = document.getElementById('latest-prediction-delta');
+                    const latestPredictionDeltaTooltipElement = document.getElementById('latest-prediction-delta-tooltip');
 
-                    if (latestPredictionDateElement && latestPredictionPriceElement && latestPredictionProvinceElement && data.combined_plot_data.data.length > 0) { // New: check latestPredictionProvinceElement
-                        // Set province info
+                    if (latestPredictionProvinceElement) {
                         const displayProvince = data.selected_province === "All" ? "All Provinces" : data.selected_province;
-                        latestPredictionProvinceElement.textContent = `${displayProvince}`; // Set province text
+                        latestPredictionProvinceElement.textContent = `${displayProvince}`;
+                    }
 
+                    if (latestPredictionPriceElement && data.combined_plot_data.data.length > 0) {
                         const forecastTraces = data.combined_plot_data.data.filter(trace => trace.name && trace.name.includes('Forecast'));
                         if (forecastTraces.length > 0) {
                             const lastForecastTrace = forecastTraces[forecastTraces.length - 1]; // Get the last forecast trace
@@ -223,28 +242,47 @@ document.addEventListener('DOMContentLoaded', function () {
 
                             if (lastDate && lastPrice !== undefined) {
                                 const formattedPrice = lastPrice.toLocaleString('en-US', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
-                                const dateObj = new Date(lastDate);
-                                const day = String(dateObj.getDate()).padStart(2, '0');
-                                const month = String(dateObj.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
-                                const year = dateObj.getFullYear();
-                                const formattedDate = `On ${day}-${month}-${year}`;
+                                
+                                let formattedDate = data.latest_predicted_date;
+                                if (!formattedDate) {
+                                    const dateObj = new Date(lastDate);
+                                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                                    formattedDate = `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+                                }
 
-                                latestPredictionDateElement.textContent = formattedDate;
+                                if (latestPredictionDateElement) latestPredictionDateElement.textContent = formattedDate;
                                 latestPredictionPriceElement.textContent = formattedPrice;
-
                             } else {
-                                latestPredictionDateElement.textContent = 'Date: N/A';
+                                if (latestPredictionDateElement) latestPredictionDateElement.textContent = 'N/A';
                                 latestPredictionPriceElement.textContent = 'N/A';
                             }
                         } else {
-                            latestPredictionDateElement.textContent = 'No forecast data available.';
-                            latestPredictionPriceElement.textContent = '';
+                            if (latestPredictionDateElement) latestPredictionDateElement.textContent = 'N/A';
+                            latestPredictionPriceElement.textContent = 'N/A';
                         }
-                    } else if (latestPredictionProvinceElement) { // Handle case where plot data is not available
-                        const displayProvince = data.selected_province === "All" ? "All Provinces" : data.selected_province;
-                        latestPredictionProvinceElement.textContent = `${displayProvince}`;
                     }
 
+                    // Render delta badge (slate palette with arrow only) and tooltip
+                    if (latestPredictionDeltaElement) {
+                        if (data.price_delta_percent !== undefined && data.price_delta_percent !== null) {
+                            const delta = data.price_delta_percent;
+                            const absDelta = Math.abs(delta).toFixed(1);
+                            const arrow = delta < 0 ? '▼' : (delta > 0 ? '▲' : '•');
+                            latestPredictionDeltaElement.textContent = `${arrow} ${absDelta}%`;
+                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer";
+                            
+                            if (latestPredictionDeltaTooltipElement) {
+                                const lastDate = data.last_observed_date || 'last actual price';
+                                latestPredictionDeltaTooltipElement.textContent = `Compared from last actual price (${lastDate})`;
+                            }
+                        } else {
+                            latestPredictionDeltaElement.textContent = "N/A";
+                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-400 border border-slate-200";
+                            if (latestPredictionDeltaTooltipElement) {
+                                latestPredictionDeltaTooltipElement.textContent = "No comparison available";
+                            }
+                        }
+                    }
 
                 }
 
@@ -306,6 +344,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="text-gray-500">The model has not been trained yet</p>
                     </div>
                 `;
+                const latestPredictionPriceElement = document.getElementById('latest-prediction-price');
+                const latestPredictionDateElement = document.getElementById('latest-prediction-date');
+                const latestPredictionDeltaElement = document.getElementById('latest-prediction-delta');
+                if (latestPredictionPriceElement) latestPredictionPriceElement.textContent = 'N/A';
+                if (latestPredictionDateElement) latestPredictionDateElement.textContent = 'No forecast available';
+                if (latestPredictionDeltaElement) {
+                    latestPredictionDeltaElement.innerHTML = `<span>N/A</span>`;
+                    latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-50 text-gray-400 border border-gray-200";
+                }
                 console.warn('Could not fetch results:', error.message);
             });
     }
