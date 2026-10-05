@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(data => {
                 resultsContainer.innerHTML = `
                     <div class="p-4 bg-white rounded-2xl shadow-md">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
                             <!-- Title & Segmented Tabs on the left -->
                             <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
                                 <h2 class="text-lg sm:text-xl font-bold text-gray-800 tracking-tight">Prediction Results</h2>
