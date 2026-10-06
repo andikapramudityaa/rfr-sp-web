@@ -36,27 +36,27 @@
 
     <!-- Right: Inline Metrics & Training Info -->
     <div class="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
-        <!-- Metric 1: RMSE -->
+        <!-- Metric 1: Typical Error (RMSE) -->
         <div class="has-tooltip relative group flex items-center gap-2.5 cursor-pointer">
             <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
                 {% include "icons/signal.svg" %}
             </div>
             <div>
                 <div class="flex items-center gap-1">
-                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">RMSE</p>
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">Typical Error</p>
                     <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
                 <p class="text-sm font-bold text-gray-900">
-                    Typical error · <span id="rmse-value">{% if rmse %}Rp {{ rmse|floatformat:"2" }}{% else %}N/A{% endif %}</span>
+                    <span id="rmse-value">{% if rmse %}Rp {{ rmse|floatformat:"2" }}{% else %}N/A{% endif %}</span>
                 </p>
             </div>
 
             <!-- Tooltip for RMSE -->
             <div class="tooltip-popup absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
                 <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
-                    Root Mean Squared Error (RMSE) in Rupiah
+                    Typical prediction error (RMSE in Rupiah)
                 </div>
                 <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
             </div>
@@ -64,27 +64,27 @@
 
         <div class="hidden sm:block h-8 w-px bg-gray-200/70"></div>
 
-        <!-- Metric 2: MAPE -->
+        <!-- Metric 2: Avg. Error (MAPE) -->
         <div class="has-tooltip relative group flex items-center gap-2.5 cursor-pointer">
             <div class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 flex-shrink-0">
                 {% include "icons/chart.svg" %}
             </div>
             <div>
                 <div class="flex items-center gap-1">
-                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">MAPE</p>
+                    <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">Avg. Error</p>
                     <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
                 <p class="text-sm font-bold text-gray-900">
-                    Avg. error · <span id="mape-value">{% if mape %}{{ mape|floatformat:"2" }}%{% else %}N/A{% endif %}</span>
+                    <span id="mape-value">{% if mape %}{{ mape|floatformat:"2" }}%{% else %}N/A{% endif %}</span>
                 </p>
             </div>
 
             <!-- Tooltip for MAPE -->
             <div class="tooltip-popup absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
                 <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
-                    Mean Absolute Percentage Error (MAPE) in Percentage
+                    Average percentage error (MAPE)
                 </div>
                 <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
             </div>
@@ -113,13 +113,19 @@
                 </p>
             </div>
 
-            <!-- Tooltip for Training Range -->
+            <!-- Tooltip for Training Range & Data Source -->
             <div class="tooltip-popup absolute bottom-full right-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-end sm:items-center pointer-events-none z-50 transition-all duration-200 max-w-[85vw]">
-                <div class="bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 whitespace-nowrap shadow-xl">
-                    <span class="text-gray-400">Training Range:</span>
-                    <span class="font-semibold text-white ml-1">
-                        {% if training_date_range %}{{ training_date_range }}{% else %}No training data available{% endif %}
-                    </span>
+                <div class="bg-gray-900 text-white text-xs rounded-lg py-2 px-3 whitespace-nowrap shadow-xl space-y-1">
+                    <div>
+                        <span class="text-gray-400">Data Source:</span>
+                        <span class="font-semibold text-white ml-1">PIHPS Nasional (Bank Indonesia)</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400">Training Range:</span>
+                        <span class="font-semibold text-white ml-1">
+                            {% if training_date_range %}{{ training_date_range }}{% else %}No training data available{% endif %}
+                        </span>
+                    </div>
                 </div>
                 <div class="w-2 h-2 bg-gray-900 rotate-45 -mt-1 mr-4 sm:mr-0"></div>
             </div>

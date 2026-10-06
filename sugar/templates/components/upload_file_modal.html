@@ -15,10 +15,15 @@
                             <h3 class="text-base font-semibold leading-6 text-gray-900"
                                 id="upload-file-modal-title">Upload Dataset</h3>
                             <div class="mt-2 flex flex-col items-center">
-                                <p class="text-sm text-gray-500 mb-4">
-                                    Select <a href="https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalKomoditas"
-    class="cursor-pointer text-indigo-600 hover:text-indigo-500">Dataset</a>
-                                    (.xls, .xlsx) to upload.
+                                <p class="text-sm text-gray-500 mb-4 inline-flex items-center gap-1.5 flex-wrap justify-center sm:justify-start">
+                                    <span>Select dataset (.xls, .xlsx) to upload</span>
+                                    <a href="https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalKomoditas"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center text-indigo-600 hover:text-indigo-700 p-0.5 rounded hover:bg-indigo-50 transition-colors"
+                                       title="Open PIHPS dataset source">
+                                        {% include "icons/link.svg" %}
+                                    </a>
                                 </p>
                                 <div class="flex items-center space-x-2">
                                     <label for="excel-file-upload"
