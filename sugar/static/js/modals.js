@@ -1,48 +1,81 @@
 function showNotification(message, status = 'success') {
-    const container = document.body;
+    let container = document.getElementById('notification-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'notification-container';
+        container.className = 'fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+        document.body.appendChild(container);
+    }
 
-    const notification = document.createElement('div');
-    const bgColor = status === 'success' ? 'bg-indigo-600' : 'bg-red-500';
+    const toast = document.createElement('div');
+    toast.className = 'pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border border-gray-100/90 flex items-start gap-3 transform transition-all duration-300 ease-out translate-x-10 opacity-0 scale-95';
 
-    // Base classes for the notification
-    notification.className = `fixed top-5 right-5 p-4 rounded-lg text-white shadow-lg z-50 transform transition-all duration-300 ease-in-out flex items-center justify-between`;
+    // Status config: icon, badge colors, title
+    let iconSvg, badgeClass, titleText;
+    if (status === 'error') {
+        badgeClass = 'bg-red-50 text-red-600 border border-red-100';
+        titleText = 'Error';
+        iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    } else if (status === 'warning') {
+        badgeClass = 'bg-amber-50 text-amber-600 border border-amber-100';
+        titleText = 'Warning';
+        iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+    } else if (status === 'info') {
+        badgeClass = 'bg-indigo-50 text-indigo-600 border border-indigo-100';
+        titleText = 'Info';
+        iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+    } else {
+        // Default: success
+        badgeClass = 'bg-emerald-50 text-emerald-600 border border-emerald-100';
+        titleText = 'Success';
+        iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+    }
 
-    // Start off-screen
-    notification.classList.add('translate-x-full');
+    toast.innerHTML = `
+        <div class="p-1.5 rounded-full ${badgeClass} flex-shrink-0 mt-0.5">
+            ${iconSvg}
+        </div>
+        <div class="flex-1 min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">${titleText}</p>
+            <p class="text-sm font-semibold text-gray-800 leading-snug break-words mt-0.5">${message}</p>
+        </div>
+        <button type="button" class="close-toast-btn text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1 rounded-full transition-colors flex-shrink-0 -mr-1 -mt-1 cursor-pointer" aria-label="Close notification">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    `;
 
-    // Add color
-    notification.classList.add(bgColor);
+    container.appendChild(toast);
 
-    const messageSpan = document.createElement('span');
-    messageSpan.textContent = message;
-    notification.appendChild(messageSpan);
+    // Animation in
+    requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-10', 'opacity-0', 'scale-95');
+        toast.classList.add('translate-x-0', 'opacity-100', 'scale-100');
+    });
 
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = '&times;'; // '×' character
-    closeButton.className = 'ml-4 text-white text-lg font-bold leading-none hover:text-gray-200 focus:outline-none';
-    notification.appendChild(closeButton);
-
-    container.appendChild(notification);
-
-    // Function to close the notification
-    const closeNotification = () => {
-        notification.classList.add('translate-x-full');
-        notification.addEventListener('transitionend', () => notification.remove(), { once: true });
+    const closeToast = () => {
+        toast.classList.remove('translate-x-0', 'opacity-100', 'scale-100');
+        toast.classList.add('translate-x-10', 'opacity-0', 'scale-95');
+        toast.addEventListener('transitionend', () => {
+            toast.remove();
+            if (container && container.children.length === 0) {
+                container.remove();
+            }
+        }, { once: true });
     };
 
-    // Animate in
-    setTimeout(() => {
-        notification.classList.remove('translate-x-full');
-    }, 100);
+    // Auto close after 5s
+    const autoCloseTimeout = setTimeout(closeToast, 5000);
 
-    // Set timeout to animate out and then remove
-    const autoCloseTimeout = setTimeout(closeNotification, 5000);
-
-    // Add event listener to close button
-    closeButton.addEventListener('click', () => {
-        clearTimeout(autoCloseTimeout); // Clear auto-close timeout if manually closed
-        closeNotification();
-    });
+    // Manual close on click
+    const closeBtn = toast.querySelector('.close-toast-btn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            clearTimeout(autoCloseTimeout);
+            closeToast();
+        });
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
