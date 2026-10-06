@@ -118,46 +118,108 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- Custom File Input Logic for Upload Modal ---
-    const excelFileUploadUI = document.getElementById('excel-file-upload'); // The visible but hidden file input for UI interaction
-    const excelFileUploadForm = document.getElementById('excel-file-upload-for-form'); // The file input actually inside the form
-    const fileNameDisplay = document.getElementById('file-name-display');
-    const submitUploadBtn = document.getElementById('submit-upload-btn');
-    const hiddenUploadForm = document.getElementById('hidden-upload-form');
+    // --- Drag & Drop / Direct File Upload Logic ---
+    const fileInput = document.getElementById('dataset-file-input');
+    const uploadForm = document.getElementById('dataset-upload-form');
+    const uploadBtn = document.getElementById('dataset-upload-btn');
+    const cardContainer = document.getElementById('dataset-card-container');
+    const dragOverlay = document.getElementById('dataset-drag-overlay');
 
-    if (excelFileUploadUI && fileNameDisplay && submitUploadBtn && excelFileUploadForm) {
-        excelFileUploadUI.addEventListener('change', function () {
-            if (this.files && this.files.length > 0) {
-                fileNameDisplay.textContent = this.files[0].name;
-                submitUploadBtn.disabled = false; // Enable submit button
+    function submitDatasetFile(file) {
+        if (!file) return;
 
-                // Crucial: Transfer the selected file(s) to the form's input
-                // This creates a new DataTransfer object and assigns its files to the form's input
-                const dataTransfer = new DataTransfer();
-                for (let i = 0; i < this.files.length; i++) {
-                    dataTransfer.items.add(this.files[i]);
-                }
-                excelFileUploadForm.files = dataTransfer.files;
+        // Validate extension
+        const validExtensions = ['.xls', '.xlsx'];
+        const fileName = file.name.toLowerCase();
+        const isValid = validExtensions.some(ext => fileName.endsWith(ext));
 
+        if (!isValid) {
+            if (window.showNotification) {
+                window.showNotification('Please upload a valid Excel file (.xls or .xlsx).', 'error');
             } else {
-                fileNameDisplay.textContent = 'No file chosen';
-                submitUploadBtn.disabled = true; // Disable submit button
-                excelFileUploadForm.files = new DataTransfer().files; // Clear files from the form's input
+                alert('Please upload a valid Excel file (.xls or .xlsx).');
             }
-        });
+            if (fileInput) fileInput.value = '';
+            return;
+        }
+
+        if (window.showNotification) {
+            window.showNotification(`Uploading ${file.name}...`);
+        }
+
+        // Ensure current price_type is set in form
+        const hiddenPriceType = document.getElementById('hidden-price-type');
+        if (hiddenPriceType) {
+            const urlParams = new URLSearchParams(window.location.search);
+            hiddenPriceType.value = urlParams.get('price_type') || 'local';
+        }
+
+        uploadForm.submit();
     }
 
-    // Add event listener to the UI upload button to submit the hidden form
-    submitUploadBtn.addEventListener('click', function () {
-        if (!this.disabled) {
-            const hiddenPriceTypeInput = document.getElementById('hidden-price-type');
-            if (hiddenPriceTypeInput) {
-                const urlParams = new URLSearchParams(window.location.search);
-                const priceType = urlParams.get('price_type') || 'local';
-                hiddenPriceTypeInput.value = priceType;
+    if (fileInput && uploadForm) {
+        // Handle native file selection via click
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files.length > 0) {
+                submitDatasetFile(this.files[0]);
+            }
+        });
+
+        // Drag & Drop events on the card and button
+        if (cardContainer) {
+            let dragCounter = 0;
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
             }
 
-            hiddenUploadForm.submit();
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                cardContainer.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            cardContainer.addEventListener('dragenter', function () {
+                dragCounter++;
+                if (dragOverlay) {
+                    dragOverlay.classList.remove('hidden');
+                    dragOverlay.classList.add('flex');
+                }
+                if (uploadBtn) {
+                    uploadBtn.classList.add('ring-4', 'ring-indigo-300', 'scale-110');
+                }
+            });
+
+            cardContainer.addEventListener('dragleave', function () {
+                dragCounter--;
+                if (dragCounter <= 0) {
+                    dragCounter = 0;
+                    if (dragOverlay) {
+                        dragOverlay.classList.add('hidden');
+                        dragOverlay.classList.remove('flex');
+                    }
+                    if (uploadBtn) {
+                        uploadBtn.classList.remove('ring-4', 'ring-indigo-300', 'scale-110');
+                    }
+                }
+            });
+
+            cardContainer.addEventListener('drop', function (e) {
+                dragCounter = 0;
+                if (dragOverlay) {
+                    dragOverlay.classList.add('hidden');
+                    dragOverlay.classList.remove('flex');
+                }
+                if (uploadBtn) {
+                    uploadBtn.classList.remove('ring-4', 'ring-indigo-300', 'scale-110');
+                }
+
+                const dt = e.dataTransfer;
+                if (dt && dt.files && dt.files.length > 0) {
+                    fileInput.files = dt.files;
+                    submitDatasetFile(dt.files[0]);
+                }
+            });
         }
-    });
+    }
 });

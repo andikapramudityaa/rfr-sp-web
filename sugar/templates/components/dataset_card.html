@@ -1,9 +1,28 @@
 {% load static %}
-<div class="p-4 bg-white rounded-2xl shadow-md">
+<div class="relative p-4 bg-white rounded-2xl shadow-md transition-all duration-200" id="dataset-card-container">
+    <!-- Drag overlay indicator (active during dragover) -->
+    <div id="dataset-drag-overlay"
+         class="absolute inset-0 z-20 hidden rounded-2xl bg-indigo-50/90 border-2 border-dashed border-indigo-500 backdrop-blur-xs flex-col items-center justify-center pointer-events-none transition-all duration-200">
+        <div class="flex flex-col items-center gap-2 p-4 text-center">
+            <div class="p-3 rounded-full bg-indigo-100 text-indigo-600 animate-bounce">
+                {% include "icons/add.svg" %}
+            </div>
+            <p class="text-sm font-bold text-indigo-900">Drop your dataset file here</p>
+            <p class="text-xs text-indigo-600">Supports .xls and .xlsx files</p>
+        </div>
+    </div>
+
     <div class="flex flex-wrap justify-between items-center gap-3">
         <!-- Title & Collapsible Toggle on the left -->
         <div class="flex items-center gap-2">
             <h2 class="text-xl font-semibold text-gray-800">Dataset</h2>
+            <a href="https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalKomoditas"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center text-indigo-600 hover:text-indigo-700 p-1 rounded-full hover:bg-indigo-50 transition-colors"
+               title="Open PIHPS dataset source">
+                {% include "icons/link.svg" %}
+            </a>
             <button id="dataset-toggle-btn"
                     type="button"
                     title="Toggle dataset table"
@@ -33,10 +52,25 @@
                         data-csrf-token="{{ csrf_token }}"
                         data-price-type="{{ price_type }}">{% include "icons/refresh.svg" %}</button>
             </div>
-            <button type="button"
-                    title="Upload file"
-                    class="inline-flex items-center justify-center rounded-full bg-indigo-600 p-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring focus:ring-indigo-500 active:bg-indigo-800 transition-colors cursor-pointer"
-                    data-modal-show="upload-file-modal">{% include "icons/add.svg" %}</button>
+            <!-- Direct Upload Form & Drag/Drop Add File Button -->
+            <form id="dataset-upload-form"
+                  action="{% url 'dashboard' %}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="inline-flex items-center m-0 p-0">
+                {% csrf_token %}
+                <input type="hidden" name="price_type" id="hidden-price-type" value="{{ price_type }}">
+                <label id="dataset-upload-btn"
+                       title="Click or drag & drop .xls/.xlsx file to upload"
+                       class="relative inline-flex items-center justify-center rounded-full bg-indigo-600 p-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500 active:bg-indigo-800 transition-all duration-150 cursor-pointer">
+                    {% include "icons/add.svg" %}
+                    <input id="dataset-file-input"
+                           name="excel_file"
+                           type="file"
+                           class="sr-only"
+                           accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+                </label>
+            </form>
         </div>
     </div>
 
