@@ -83,6 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const showModal = (modal) => {
         if (modal) {
             modal.classList.remove('hidden');
+            const autofocusInput = modal.querySelector('input:not([type="hidden"]), button:not([data-modal-hide])');
+            if (autofocusInput) {
+                setTimeout(() => autofocusInput.focus(), 50);
+            }
         }
     };
 
@@ -119,4 +123,79 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Close open modal on Escape key press
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach(modal => {
+                hideModal(modal);
+            });
+        }
+    });
+
+    // Login modal form submission via AJAX
+    const loginForm = document.getElementById('login-modal-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('login-modal-submit-btn');
+            const errorDiv = document.getElementById('login-modal-error');
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Sign In';
+
+            if (errorDiv) {
+                errorDiv.classList.add('hidden');
+                errorDiv.textContent = '';
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                    Signing In...
+                `;
+            }
+
+            try {
+                const formData = new FormData(loginForm);
+                const response = await fetch(loginForm.action || '/login/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    window.location.href = data.redirect_url || '/dashboard/';
+                } else {
+                    const errorMessage = data.error || 'Invalid username or password.';
+                    if (errorDiv) {
+                        errorDiv.textContent = errorMessage;
+                        errorDiv.classList.remove('hidden');
+                    } else if (window.showNotification) {
+                        window.showNotification(errorMessage, 'error');
+                    }
+                }
+            } catch (err) {
+                const fallbackMsg = 'An unexpected network error occurred. Please try again.';
+                if (errorDiv) {
+                    errorDiv.textContent = fallbackMsg;
+                    errorDiv.classList.remove('hidden');
+                } else if (window.showNotification) {
+                    window.showNotification(fallbackMsg, 'error');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        });
+    }
 });

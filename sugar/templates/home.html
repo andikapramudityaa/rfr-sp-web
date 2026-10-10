@@ -9,8 +9,29 @@
     {% include "components/home_prediction_context.html" %}
     {% include "components/home_results_card.html" %}
   </div>
+  <!-- Modals -->
+  {% if not user.is_authenticated %}
+    {% include "components/login_modal.html" %}
+  {% endif %}
 {% endblock content %}
 {% block extra_js %}
   <script src="{% static 'js/plotly.min.js' %}" charset="utf-8"></script>
+  <script src="{% static 'js/modals.js' %}"></script>
   <script src="{% static 'js/home_results_card.js' %}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const status = urlParams.get('status');
+      const message = urlParams.get('message');
+
+      if (status && message && window.showNotification) {
+        window.showNotification(message, status);
+        
+        urlParams.delete('status');
+        urlParams.delete('message');
+        const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+        history.replaceState(null, '', newUrl);
+      }
+    });
+  </script>
 {% endblock extra_js %}

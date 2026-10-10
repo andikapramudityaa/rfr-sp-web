@@ -2,8 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.conf import settings
 from django.core.paginator import Paginator
 from django.contrib.auth import authenticate, login, logout
-from django.http import HttpResponse, Http404
+from django.http import HttpResponse, Http404, JsonResponse
 from datetime import datetime
+import json
 import os
 import joblib
 from .models import UploadedFile
@@ -64,27 +65,55 @@ def home(request):
 
 
 def login_view(request):
-    error = None
     if request.method == "POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        is_ajax = (
+            request.headers.get("x-requested-with") == "XMLHttpRequest"
+            or request.content_type == "application/json"
+            or "application/json" in request.headers.get("Accept", "")
+        )
+
+        username = None
+        password = None
+
+        if request.content_type == "application/json" and request.body:
+            try:
+                body_data = json.loads(request.body)
+                username = body_data.get("username")
+                password = body_data.get("password")
+            except json.JSONDecodeError:
+                pass
+        
+        if not username:
+            username = request.POST.get("username")
+            password = request.POST.get("password")
+
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
+            if is_ajax:
+                return JsonResponse({"success": True, "redirect_url": "/dashboard/"})
             return redirect("dashboard")
         else:
-            error = "Invalid username or password"
-    return render(request, "login.html", {"error": error})
+            if is_ajax:
+                return JsonResponse(
+                    {"success": False, "error": "Invalid username or password."},
+                    status=400,
+                )
+            return redirect("/?status=error&message=Invalid+username+or+password")
+
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+    return redirect("home")
 
 
 def logout_view(request):
     logout(request)
-    return redirect("login")
+    return redirect("home")
 
 
 def dashboard_view(request):
     if not request.user.is_authenticated:
-        return redirect("login")
+        return redirect("home")
 
     if request.method == "POST" and "excel_file" in request.FILES:
         file = request.FILES["excel_file"]
