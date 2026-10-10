@@ -211,13 +211,8 @@ def prediction_results_view(request):
             "<td>", '<td class="px-6 py-4 whitespace-nowrap text-left">'
         )
 
-        # Limit historical data for plotting
-        if not df_predicted_for_plot.empty:
-            prediction_start_date = df_predicted_for_plot["Date"].min()
-            six_months_before = prediction_start_date - pd.DateOffset(months=6)
-            df_historical_for_plot = df_historical_for_plot[
-                df_historical_for_plot["Date"] >= six_months_before
-            ].copy()
+        # Historical data for plotting (full dataset history)
+        df_historical_for_plot = df_historical_for_plot.copy()
 
         # Determine RMSE for confidence band
         rmse_val = None
