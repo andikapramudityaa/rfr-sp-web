@@ -645,6 +645,28 @@ def plot_combined_forecast(
             }
         )
 
+    xaxis_config = {
+        "title": {
+            "text": "Date",
+            "standoff": 10,
+        }
+    }
+
+    if not df_predicted.empty:
+        pred_min = df_predicted["Date"].min()
+        pred_max = df_predicted["Date"].max()
+        six_months_before = pred_min - pd.DateOffset(months=6)
+        if not df_historical.empty:
+            hist_min = df_historical["Date"].min()
+            zoom_start = max(hist_min, six_months_before)
+        else:
+            zoom_start = six_months_before
+
+        xaxis_config["range"] = [
+            zoom_start.strftime("%Y-%m-%d"),
+            (pred_max + pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
+        ]
+
     layout = {
         "title": {
             "text": title,
@@ -654,12 +676,7 @@ def plot_combined_forecast(
             "yanchor": "top",
             "font": {"size": 14, "color": "#374151"},
         },
-        "xaxis": {
-            "title": {
-                "text": "Date",
-                "standoff": 10,
-            }
-        },
+        "xaxis": xaxis_config,
         "yaxis": {
             "title": {
                 "text": "Price",
