@@ -652,6 +652,13 @@ def plot_combined_forecast(
         }
     }
 
+    yaxis_config = {
+        "title": {
+            "text": "Price",
+            "standoff": 18,
+        }
+    }
+
     if not df_predicted.empty:
         pred_min = df_predicted["Date"].min()
         pred_max = df_predicted["Date"].max()
@@ -667,6 +674,31 @@ def plot_combined_forecast(
             (pred_max + pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
         ]
 
+        # Calculate visible y-axis (price) range within the zoomed window
+        visible_prices = []
+        if not df_historical.empty:
+            df_hist_visible = df_historical[df_historical["Date"] >= zoom_start]
+            if "Price" in df_hist_visible.columns:
+                visible_prices.extend(df_hist_visible["Price"].dropna().tolist())
+
+        pred_col = "Prediction" if "Prediction" in df_predicted.columns else "Price"
+        if pred_col in df_predicted.columns:
+            preds = df_predicted[pred_col].dropna().tolist()
+            visible_prices.extend(preds)
+            if rmse is not None and rmse > 0:
+                visible_prices.extend([p + rmse for p in preds])
+                visible_prices.extend([max(0, p - rmse) for p in preds])
+
+        if visible_prices:
+            min_p = min(visible_prices)
+            max_p = max(visible_prices)
+            price_spread = max_p - min_p
+            padding = max(price_spread * 0.1, 100)
+            yaxis_config["range"] = [
+                max(0, round(min_p - padding, 2)),
+                round(max_p + padding, 2),
+            ]
+
     layout = {
         "title": {
             "text": title,
@@ -677,12 +709,7 @@ def plot_combined_forecast(
             "font": {"size": 14, "color": "#374151"},
         },
         "xaxis": xaxis_config,
-        "yaxis": {
-            "title": {
-                "text": "Price",
-                "standoff": 18,
-            }
-        },
+        "yaxis": yaxis_config,
         "legend": {
             "orientation": "h",
             "x": 1.0,
