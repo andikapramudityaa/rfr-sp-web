@@ -183,7 +183,7 @@ def train_model(df_mining: pd.DataFrame, sugar_type: str):
     """
     if sugar_type == "local":
         RFR_PARAMS = dict(
-            n_estimators=75,
+            n_estimators=25,
             max_depth=10,
             min_samples_split=10,
             min_samples_leaf=5,
