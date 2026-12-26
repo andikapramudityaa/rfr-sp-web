@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             const absDelta = Math.abs(delta).toFixed(1);
                             const arrow = delta < 0 ? '▼' : (delta > 0 ? '▲' : '•');
                             latestPredictionDeltaElement.textContent = `${arrow} ${absDelta}%`;
-                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer";
+                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-gray-800 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-gray-700 cursor-pointer";
                             
                             if (latestPredictionDeltaTooltipElement) {
                                 const lastDate = data.last_observed_date || 'last actual price';
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             }
                         } else {
                             latestPredictionDeltaElement.textContent = "N/A";
-                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700";
+                            latestPredictionDeltaElement.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-gray-800 text-slate-400 dark:text-gray-500 border border-slate-200 dark:border-gray-700";
                             if (latestPredictionDeltaTooltipElement) {
                                 latestPredictionDeltaTooltipElement.textContent = "No comparison available";
                             }
