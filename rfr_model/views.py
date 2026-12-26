@@ -174,9 +174,9 @@ def prediction_results_view(request):
         # Calculate status based on price change
         price_diff = df_for_table[price_column_name].diff()
 
-        up_arrow = '<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>'
-        down_arrow = '<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>'
-        stable_line = '<svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"></path></svg>'
+        up_arrow = '<svg class="w-6 h-6 text-green-500 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>'
+        down_arrow = '<svg class="w-6 h-6 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>'
+        stable_line = '<svg class="w-6 h-6 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"></path></svg>'
 
         df_for_table["Status"] = price_diff.apply(
             lambda x: up_arrow if x > 0 else (down_arrow if x < 0 else stable_line)
@@ -198,17 +198,26 @@ def prediction_results_view(request):
 
         # Prepare forecast table HTML
         forecast_table_html = df_for_table.to_html(
-            classes="min-w-full divide-y divide-gray-200",
+            classes="min-w-full divide-y divide-gray-200 dark:divide-gray-700",
             border=0,
             index=False,
             escape=False,
         )
         forecast_table_html = forecast_table_html.replace(
-            "<th>",
-            '<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">',
+            "<thead>",
+            '<thead class="bg-gray-50 dark:bg-gray-800/70">',
         )
         forecast_table_html = forecast_table_html.replace(
-            "<td>", '<td class="px-6 py-4 whitespace-nowrap text-left">'
+            "<tbody>",
+            '<tbody class="divide-y divide-gray-200 dark:divide-gray-700">',
+        )
+        forecast_table_html = forecast_table_html.replace(
+            "<th>",
+            '<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">',
+        )
+        forecast_table_html = forecast_table_html.replace(
+            "<td>",
+            '<td class="px-6 py-4 whitespace-nowrap text-left text-gray-900 dark:text-gray-100">'
         )
 
         # Historical data for plotting (full dataset history)
@@ -340,9 +349,9 @@ def prediction_table_view(request):
         # Calculate status based on price change
         price_diff = df_for_table[price_column_name].diff()
 
-        up_arrow = '<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>'
-        down_arrow = '<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>'
-        stable_line = '<svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"></path></svg>'
+        up_arrow = '<svg class="w-6 h-6 text-green-500 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>'
+        down_arrow = '<svg class="w-6 h-6 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>'
+        stable_line = '<svg class="w-6 h-6 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"></path></svg>'
 
         df_for_table["Status"] = price_diff.apply(
             lambda x: up_arrow if x > 0 else (down_arrow if x < 0 else stable_line)
@@ -362,17 +371,26 @@ def prediction_table_view(request):
 
         # Prepare forecast table HTML
         forecast_table_html = df_for_table.to_html(
-            classes="min-w-full divide-y divide-gray-200",
+            classes="min-w-full divide-y divide-gray-200 dark:divide-gray-700",
             border=0,
             index=False,
             escape=False,
         )
         forecast_table_html = forecast_table_html.replace(
-            "<th>",
-            '<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">',
+            "<thead>",
+            '<thead class="bg-gray-50 dark:bg-gray-800/70">',
         )
         forecast_table_html = forecast_table_html.replace(
-            "<td>", '<td class="px-6 py-4 whitespace-nowrap text-left">'
+            "<tbody>",
+            '<tbody class="divide-y divide-gray-200 dark:divide-gray-700">',
+        )
+        forecast_table_html = forecast_table_html.replace(
+            "<th>",
+            '<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">',
+        )
+        forecast_table_html = forecast_table_html.replace(
+            "<td>",
+            '<td class="px-6 py-4 whitespace-nowrap text-left text-gray-900 dark:text-gray-100">'
         )
 
         return JsonResponse(

@@ -8,25 +8,25 @@ function showNotification(message, status = 'success') {
     }
 
     const toast = document.createElement('div');
-    toast.className = 'pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border border-gray-100/90 flex items-start gap-3 transform transition-all duration-300 ease-out translate-x-10 opacity-0 scale-95';
+    toast.className = 'pointer-events-auto bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border border-gray-100/90 dark:border-gray-700 flex items-start gap-3 transform transition-all duration-300 ease-out translate-x-10 opacity-0 scale-95';
 
     // Status config: icon, badge colors, title
     let iconSvg, badgeClass, titleText;
     if (status === 'error') {
-        badgeClass = 'bg-red-50 text-red-600 border border-red-100';
+        badgeClass = 'bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 border border-red-100 dark:border-red-900';
         titleText = 'Error';
         iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
     } else if (status === 'warning') {
-        badgeClass = 'bg-amber-50 text-amber-600 border border-amber-100';
+        badgeClass = 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border border-amber-100 dark:border-amber-900';
         titleText = 'Warning';
         iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
     } else if (status === 'info') {
-        badgeClass = 'bg-indigo-50 text-indigo-600 border border-indigo-100';
+        badgeClass = 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900';
         titleText = 'Info';
         iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
     } else {
         // Default: success
-        badgeClass = 'bg-emerald-50 text-emerald-600 border border-emerald-100';
+        badgeClass = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-900';
         titleText = 'Success';
         iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
     }
@@ -36,10 +36,10 @@ function showNotification(message, status = 'success') {
             ${iconSvg}
         </div>
         <div class="flex-1 min-w-0">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">${titleText}</p>
-            <p class="text-sm font-semibold text-gray-800 leading-snug break-words mt-0.5">${message}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-400">${titleText}</p>
+            <p class="text-sm font-semibold text-gray-800 dark:text-gray-100 leading-snug break-words mt-0.5">${message}</p>
         </div>
-        <button type="button" class="close-toast-btn text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1 rounded-full transition-colors flex-shrink-0 -mr-1 -mt-1 cursor-pointer" aria-label="Close notification">
+        <button type="button" class="close-toast-btn text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-1 rounded-full transition-colors flex-shrink-0 -mr-1 -mt-1 cursor-pointer" aria-label="Close notification">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>

@@ -8,14 +8,27 @@
     <meta name="keywords"
           content="Django, Machine Learning, Random Forest Regression">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="color-scheme" content="light dark">
     <title>
       {% block title %}
         Sugar Prediction
       {% endblock title %}
     </title>
+    <script>
+      (function () {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (stored !== 'light' && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     {% tailwind_css %}
+    <script src="{% static 'js/theme.js' %}" defer></script>
   </head>
-  <body class="bg-gray-100 font-lato text-black leading-normal tracking-normal">
+  <body class="bg-gray-100 dark:bg-gray-950 font-lato text-black dark:text-gray-100 leading-normal tracking-normal transition-colors duration-200">
     {% block content %}
     {% endblock content %}
     {% block extra_js %}
