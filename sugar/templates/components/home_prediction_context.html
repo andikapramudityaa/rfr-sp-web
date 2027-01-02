@@ -142,14 +142,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const tooltip = wrapper.querySelector('.tooltip-popup');
             if (!tooltip) return;
             const isOpen = tooltip.classList.contains('!flex');
-            document.querySelectorAll('.tooltip-popup.!flex').forEach(t => t.classList.remove('!flex'));
+            document.querySelectorAll('.tooltip-popup[class~="!flex"]').forEach(t => t.classList.remove('!flex'));
             if (!isOpen) {
                 tooltip.classList.add('!flex');
             }
         });
     });
     document.addEventListener('click', function () {
-        document.querySelectorAll('.tooltip-popup.!flex').forEach(t => t.classList.remove('!flex'));
+        document.querySelectorAll('.tooltip-popup[class~="!flex"]').forEach(t => t.classList.remove('!flex'));
     });
 });
 </script>
