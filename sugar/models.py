@@ -1,10 +1,11 @@
-import os
 import io
-from django.db import models
-from django.conf import settings
-from datetime import datetime
+import os
+
 import pandas as pd
-from .storage import DatasetStorage # Import the custom storage
+from django.db import models
+
+from .storage import DatasetStorage  # Import the custom storage
+
 
 class UploadedFile(models.Model):
     PRICE_TYPE_CHOICES = [

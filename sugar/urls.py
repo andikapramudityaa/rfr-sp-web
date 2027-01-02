@@ -1,8 +1,9 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
-from django.conf import settings
-from . import views
 from rfr_model import views as rfr_views
+
+from . import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),

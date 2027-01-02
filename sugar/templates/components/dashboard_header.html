@@ -8,18 +8,18 @@
             <p class="text-sm text-gray-500 dark:text-gray-400">Manage data & Evaluate model</p>
         </div>
     </div>
-
     <!-- Right-side Group (Filter + Button) -->
     <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
         <!-- Filter -->
         <a href="?price_type=local"
-            class="px-4 py-2 text-sm font-medium rounded-full {% if price_type == 'local' %}bg-indigo-600 text-white{% else %}bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">Local</a>
+           class="px-4 py-2 text-sm font-medium rounded-full {% if price_type == 'local' %}bg-indigo-600 text-white{% else %}bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">Local</a>
         <a href="?price_type=premium"
-            class="px-4 py-2 text-sm font-medium rounded-full {% if price_type == 'premium' %}bg-indigo-600 text-white{% else %}bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">Premium</a>
+           class="px-4 py-2 text-sm font-medium rounded-full {% if price_type == 'premium' %}bg-indigo-600 text-white{% else %}bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">Premium</a>
         {% include "components/theme_toggle.html" %}
         <!-- Logout Button -->
-        <button type="button" title="Logout"
-            class="flex items-center justify-center rounded-full bg-gray-100 p-2 text-gray-800 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer"
-            data-modal-show="logout-confirmation-modal">{% include "icons/logout.svg" %}</button>
+        <button type="button"
+                title="Logout"
+                class="flex items-center justify-center rounded-full bg-gray-100 p-2 text-gray-800 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer"
+                data-modal-show="logout-confirmation-modal">{% include "icons/logout.svg" %}</button>
     </div>
 </div>

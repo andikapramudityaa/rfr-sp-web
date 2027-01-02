@@ -1,18 +1,19 @@
 import os
 import re
-import pandas as pd
+
 import joblib
 from django.conf import settings
 from django.utils import timezone
+
 from .models import TrainingLock
 from .pipeline import (
     clean_data,
-    transform_data,
-    train_model,
-    merge_data,
-    load_and_prepare_df,
     forecast_future_data,
     get_model_paths,
+    load_and_prepare_df,
+    merge_data,
+    train_model,
+    transform_data,
 )
 
 

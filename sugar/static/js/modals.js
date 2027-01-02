@@ -79,6 +79,19 @@ function showNotification(message, status = 'success') {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Show a toast when redirected with ?status=...&message=..., then strip
+    // those parameters from the URL.
+    const urlParams = new URLSearchParams(window.location.search);
+    const status = urlParams.get('status');
+    const message = urlParams.get('message');
+    if (status && message && window.showNotification) {
+        window.showNotification(message, status);
+        urlParams.delete('status');
+        urlParams.delete('message');
+        const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+        history.replaceState(null, '', newUrl);
+    }
+
     // Function to show a modal
     const showModal = (modal) => {
         if (modal) {

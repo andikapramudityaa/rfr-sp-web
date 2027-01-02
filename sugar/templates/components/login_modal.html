@@ -12,25 +12,26 @@
                         data-modal-hide="login-modal"
                         aria-label="Close modal">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
-
-                <form method="post" action="{% url 'login' %}" id="login-modal-form" class="space-y-4">
+                <form method="post"
+                      action="{% url 'login' %}"
+                      id="login-modal-form"
+                      class="space-y-4">
                     {% csrf_token %}
                     <div class="flex flex-col items-center justify-center text-center">
-                        <div class="bg-indigo-600 rounded-full p-3 text-white mb-3">
-                            {% include "icons/user.svg" %}
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100" id="login-modal-title">Admin Login</h3>
+                        <div class="bg-indigo-600 rounded-full p-3 text-white mb-3">{% include "icons/user.svg" %}</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100"
+                            id="login-modal-title">Admin Login</h3>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Sign in with your credentials to manage data</p>
                     </div>
-
-                    <div id="login-modal-error" class="hidden p-3 text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-xl" role="alert">
-                    </div>
-
+                    <div id="login-modal-error"
+                         class="hidden p-3 text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-xl"
+                         role="alert"></div>
                     <div>
-                        <label for="modal-username" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
+                        <label for="modal-username"
+                               class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
                         <input type="text"
                                id="modal-username"
                                name="username"
@@ -39,9 +40,9 @@
                                placeholder="Enter username"
                                required />
                     </div>
-
                     <div>
-                        <label for="modal-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                        <label for="modal-password"
+                               class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
                         <input type="password"
                                id="modal-password"
                                name="password"
@@ -50,7 +51,6 @@
                                placeholder="Enter password"
                                required />
                     </div>
-
                     <div class="pt-2">
                         <button type="submit"
                                 id="login-modal-submit-btn"

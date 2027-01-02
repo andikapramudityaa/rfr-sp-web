@@ -1,11 +1,10 @@
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import root_mean_squared_error, mean_absolute_percentage_error
-from hijridate import Hijri, Gregorian
 import os
+
+import numpy as np
+import pandas as pd
 from django.conf import settings
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_percentage_error, root_mean_squared_error
 
 
 def get_model_paths(price_type: str) -> dict:
